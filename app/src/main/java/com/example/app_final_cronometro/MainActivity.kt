@@ -7,7 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +26,19 @@ class MainActivity : ComponentActivity() {
 //ecra temporizador
 @Composable
 fun TemporizadorScreen() {
+    var tempoRestante by remember { mutableLongStateOf(0L) }
+    var estadoTexto by remember { mutableStateOf("CONFIGURAR") }
+
+    var roundMinInput by remember { mutableStateOf("3") }
+    var roundSegInput by remember { mutableStateOf("00") }
+    var pausaSegInput by remember { mutableStateOf("30") }
+
+    fun formatarTempo(ms: Long): String {
+        val totalSegundos = ms / 1000
+        val min = totalSegundos / 60
+        val seg = totalSegundos % 60
+        return String.format(Locale.getDefault(), "%02d:%02d", min, seg)
+    }
     Column(
         modifier = Modifier.fillMaxSize().background(Color.Black).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
