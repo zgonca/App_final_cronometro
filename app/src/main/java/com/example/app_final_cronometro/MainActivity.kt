@@ -60,6 +60,29 @@ fun TemporizadorScreen() {
                 onValue1Change = { },
                 isDouble = false)
         }
+        Row {
+            Button(
+                onClick = { },
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Green),
+                modifier = Modifier.padding(5.dp)
+            ) {
+                Text("INICIAR", color = Color.Black, fontWeight = FontWeight.Bold)
+            }
+            Button(
+                onClick = { },
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Yellow),
+                modifier = Modifier.padding(5.dp)
+            ) {
+                Text("PAUSAR", color = Color.Black, fontWeight = FontWeight.Bold)
+            }
+            Button(
+                onClick = { },
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
+                modifier = Modifier.padding(5.dp)
+            ) {
+                Text("RESET", color = Color.Black, fontWeight = FontWeight.Bold)
+            }
+        }
     }
 }
 //fun reutilizável InputBox
